@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\fnGetAllMovies",
+    "\\fnGetAllMovies\\fnGetAllMovies",
+    "\\fnGetAllMovies\\fnGetAllMovies\\Properties",
+    "\\fnGetMovieDetail",
+    "\\fnGetMovieDetail\\fnGetMovieDetail",
+    "\\fnGetMovieDetail\\fnGetMovieDetail\\Properties"
+  ],
+  "SelectedNode": "\\fnGetMovieDetail",
+  "PreviewInSolutionExplorer": false
+}

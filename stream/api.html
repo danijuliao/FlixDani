@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Netflix</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .grid {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      width: 200px;
+      cursor: pointer;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .card-title {
+      text-align: center;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    video {
+      display: block;
+      margin: 40px auto;
+      max-width: 90%;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎬 Mini Netflix</h1>
+
+<div class="grid" id="videoGrid"></div>
+<video id="player" controls style="display:none;"></video>
+
+<script>
+  const apiUrl = 'http://localhost:7071/api/all'; // seu endpoint local
+
+  async function carregarVideos() {
+    try {
+      const response = await fetch(apiUrl);
+      const videos = await response.json();
+
+      const grid = document.getElementById('videoGrid');
+      const player = document.getElementById('player');
+
+      videos.forEach(video => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${video.thumb}" alt="${video.title}">
+          <div class="card-title">${video.title} (${video.year})</div>
+        `;
+        card.onclick = () => {
+          player.src = video.video;
+          player.style.display = 'block';
+          player.scrollIntoView({ behavior: 'smooth' });
+          player.play();
+        };
+        grid.appendChild(card);
+      });
+    } catch (error) {
+      console.error('Erro ao carregar vídeos:', error);
+    }
+  }
+
+  carregarVideos();
+</script>
+
+</body>
+</html>
